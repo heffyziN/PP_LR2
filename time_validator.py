@@ -47,3 +47,53 @@ class TimeValidator:
         except Exception as e:
             print(f"Ошибка при чтении файла: {e}")
             return []
+
+def main():
+   # Основная функция для пользовательского интерфейса
+    validator = TimeValidator()
+
+    print("=== Валидатор времени в формате ЧЧ:ММ:СС ===")
+    print("1. Проверить отдельное время")
+    print("2. Найти времена в тексте")
+    print("3. Найти времена на веб-странице")
+    print("4. Найти времена в файле")
+
+    choice = input("\nВыберите опцию (1-4): ")
+
+    if choice == '1':
+        time_input = input("Введите время для проверки (ЧЧ:ММ:СС): ")
+        if validator.validate_time(time_input):
+            print(f"✅ '{time_input}' - корректное время")
+        else:
+            print(f"❌ '{time_input}' - некорректное время")
+
+    elif choice == '2':
+        text = input("Введите текст для поиска времен: ")
+        times = validator.find_times_in_text(text)
+        if times:
+            print(f"Найдены времена: {times}")
+        else:
+            print("Времена не найдены")
+
+    elif choice == '3':
+        url = input("Введите URL веб-страницы: ")
+        times = validator.find_times_on_webpage(url)
+        if times:
+            print(f"Найдены времена: {times}")
+        else:
+            print("Времена не найдены")
+
+    elif choice == '4':
+        file_path = input("Введите путь к файлу: ")
+        times = validator.find_times_in_file(file_path)
+        if times:
+            print(f"Найдены времена: {times}")
+        else:
+            print("Времена не найдены")
+
+    else:
+        print("Неверный выбор")
+
+
+if __name__ == "__main__":
+    main()
