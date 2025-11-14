@@ -54,3 +54,34 @@ class TestTimeValidator(unittest.TestCase):
         found_times = self.validator.find_times_in_text(test_text)
 
         self.assertEqual(found_times, expected_times)
+
+    def test_file_operations(self):
+        # Тестирование работы с файлами
+        test_content = """
+        Лог событий:
+        2024-01-01 10:30:00 - Система запущена
+        2024-01-01 12:45:30 - Обновление завершено
+        2024-01-01 18:20:15 - Резервное копирование
+        """
+
+        with tempfile.NamedTemporaryFile(mode='w', delete=False, encoding='utf-8') as f:
+            f.write(test_content)
+            temp_file_path = f.name
+
+        try:
+            found_times = self.validator.find_times_in_file(temp_file_path)
+            expected_times = ["10:30:00", "12:45:30", "18:20:15"]
+            self.assertEqual(found_times, expected_times)
+
+        finally:
+            if os.path.exists(temp_file_path):
+                os.unlink(temp_file_path)
+
+    def test_nonexistent_file(self):
+        # Тестирование обработки несуществующего файла
+        result = self.validator.find_times_in_file("nonexistent_file.txt")
+        self.assertEqual(result, [])
+
+
+if __name__ == '__main__':
+    unittest.main()
